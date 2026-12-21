@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coursegrid - build a semester that fits</title>
+    <meta
+      name="description"
+      content="Add your courses and their parallel sections. Coursegrid searches every conflict-free timetable, scores each one, and shows the week you actually want."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317181c'/%3E%3Cg fill='%23f7f5f1'%3E%3Crect x='7' y='8' width='6' height='4' rx='1'/%3E%3Crect x='15' y='8' width='10' height='4' rx='1'/%3E%3Crect x='7' y='14' width='10' height='4' rx='1'/%3E%3Crect x='19' y='14' width='6' height='4' rx='1'/%3E%3Crect x='7' y='20' width='6' height='4' rx='1'/%3E%3Crect x='15' y='20' width='10' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#" data-nav="hero">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Coursegrid</span>
+        </a>
+        <nav class="topnav" aria-label="Sections">
+          <button type="button" data-nav="builder">Courses</button>
+          <button type="button" data-nav="results">Schedules</button>
+          <button type="button" data-nav="about">How it works</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ---------------- hero ---------------- -->
+      <section class="view" id="view-hero">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Semester timetable builder</p>
+            <h1>Every timetable that fits.<br /><em>Ranked.</em></h1>
+            <p class="lede">
+              Add your courses and the sections offered for each one. Coursegrid checks every
+              combination, throws out the ones that clash, and ranks what is left by the dead time it
+              leaves you and the days it takes from your week.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="btn-sample">
+                Try a sample semester
+              </button>
+              <button type="button" class="btn" data-nav="builder">Build my own</button>
+            </div>
+            <dl class="hero-stats" id="hero-stats">
+              <div><dt>Combinations checked</dt><dd id="stat-combos">-</dd></div>
+              <div><dt>Valid timetables</dt><dd id="stat-valid">-</dd></div>
+              <div><dt>Search time</dt><dd id="stat-time">-</dd></div>
+            </dl>
+          </div>
+          <div class="hero-preview" aria-hidden="true">
+            <div class="hero-preview-head">
+              <span>Best fit this week</span>
+              <span class="hero-preview-score" id="hero-score">-</span>
+            </div>
+            <div id="hero-grid" class="grid grid-mini"></div>
+          </div>
+        </div>
+        <div class="principles">
+          <article>
+            <h2>It does the arithmetic you skip</h2>
+            <p>
+              Ten courses with four sections each is a million possible weeks. Almost all of them are
+              broken. The search walks the space once and keeps the best answers, with the reasoning
+              behind each score on screen.
+            </p>
+          </article>
+          <article>
+            <h2>You choose what "better" means</h2>
+            <p>
+              Fewest days on campus, least dead time, human hours, or your own mix. Free-day
+              preferences, earliest start and latest finish are part of the score, not an afterthought.
+            </p>
+          </article>
+          <article>
+            <h2>Nothing leaves the browser</h2>
+            <p>
+              No account, no server, no API key. Your timetable lives in this tab and in a link you can
+              share. Export it to any calendar app when you are done.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------------- builder ---------------- -->
+      <section class="view" id="view-builder" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 1</p>
+            <h1>Your courses</h1>
+            <p class="section-sub">
+              One card per course, one chip per section. Star a section you prefer, lock one you have
+              already been assigned, and mark a course optional if you might drop it.
+            </p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btn-import">Paste a course list</button>
+            <button type="button" class="btn" id="btn-add-course">Add a course</button>
+          </div>
+        </div>
+
+        <div class="builder">
+          <div class="builder-main">
+            <div id="course-list" class="course-list"></div>
+            <p class="empty-note" id="course-empty" hidden>
+              No courses yet. Add one, paste a list, or load the sample semester to see how it works.
+            </p>
+          </div>
+
+          <aside class="panel" aria-label="Preferences">
+            <h2 class="panel-title">What matters to you</h2>
+            <fieldset class="preset-set">
+              <legend class="sr-only">Ranking preset</legend>
+              <label class="preset">
+                <input type="radio" name="preset" value="balanced" />
+                <span><strong>Balanced</strong><em>A fair mix of days and gaps</em></span>
+              </label>
+              <label class="preset">
+                <input type="radio" name="preset" value="fewdays" />
+                <span><strong>Fewest days</strong><em>Stack classes, keep days free</em></span>
+              </label>
+              <label class="preset">
+                <input type="radio" name="preset" value="compact" />
+                <span><strong>Least dead time</strong><em>Back-to-back blocks</em></span>
+              </label>
+              <label class="preset">
+                <input type="radio" name="preset" value="humane" />
+                <span><strong>Human hours</strong><em>No early starts or late finishes</em></span>
+              </label>
+            </fieldset>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Earliest start</span>
+                <input type="time" id="pref-earliest" step="300" />
+              </label>
+              <label class="field">
+                <span>Latest finish</span>
+                <input type="time" id="pref-latest" step="300" />
+              </label>
+            </div>
+
+            <div class="field">
+              <span>Days I would rather keep free</span>
+              <div class="day-toggles" id="pref-freedays"></div>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Minimum credits</span>
+                <input type="number" id="pref-mincredits" min="0" max="60" step="1" />
+              </label>
+              <label class="field">
+                <span>Weeks in term</span>
+                <input type="number" id="pref-weeks" min="1" max="40" step="1" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Term starts</span>
+              <input type="date" id="pref-semester" />
+            </label>
+
+            <div class="summary" id="builder-summary"></div>
+
+            <button type="button" class="btn btn-primary btn-wide" id="btn-solve">
+              Find schedules
+            </button>
+            <p class="fine" id="solve-note"></p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ---------------- results ---------------- -->
+      <section class="view" id="view-results" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h1 id="results-title">Schedules</h1>
+            <p class="section-sub" id="results-sub"></p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" data-nav="builder">Edit courses</button>
+          </div>
+        </div>
+        <div id="results-list" class="results-list"></div>
+        <div id="results-empty" class="empty-state" hidden>
+          <h2>No conflict-free week exists</h2>
+          <p id="results-empty-note"></p>
+          <button type="button" class="btn" data-nav="builder">Back to courses</button>
+        </div>
+      </section>
+
+      <!-- ---------------- plan ---------------- -->
+      <section class="view" id="view-plan" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Your week</p>
+            <h1 id="plan-title">Timetable</h1>
+            <p class="section-sub" id="plan-sub"></p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" data-nav="results">All schedules</button>
+            <button type="button" class="btn" id="btn-ics">Download calendar</button>
+            <button type="button" class="btn" id="btn-share">Copy link</button>
+          </div>
+        </div>
+        <div class="plan">
+          <div class="plan-grid-wrap">
+            <div id="plan-grid" class="grid"></div>
+          </div>
+          <aside class="plan-side">
+            <div class="panel">
+              <h2 class="panel-title">Score</h2>
+              <div id="plan-score"></div>
+            </div>
+            <div class="panel">
+              <h2 class="panel-title">Day by day</h2>
+              <div id="plan-days"></div>
+            </div>
+            <div class="panel">
+              <h2 class="panel-title">Try a change</h2>
+              <div id="plan-swaps"></div>
+            </div>
+          </aside>
+        </div>
+        <div class="plan-actions">
+          <button type="button" class="btn" id="btn-print">Print this week</button>
+        </div>
+      </section>
+
+      <!-- ---------------- about ---------------- -->
+      <section class="view" id="view-about" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Under the hood</p>
+            <h1>How the search works</h1>
+            <p class="section-sub">
+              Coursegrid is a static site with no backend. Everything below runs in your browser in
+              under a tenth of a second for a normal term.
+            </p>
+          </div>
+        </div>
+        <div class="prose">
+          <h2>The model</h2>
+          <p>
+            A section is a set of weekly meetings. Each meeting is a weekday plus a start and end
+            minute. Every section is packed into a bitmask over a week of five-minute slots - seven
+            days times 288 slots, 2016 bits in one BigInt. Two sections clash when the bitwise AND of
+            their masks is not zero, so a conflict test costs one instruction instead of a loop over
+            meetings.
+          </p>
+          <h2>The search</h2>
+          <p>
+            Courses are ordered most-constrained first: the fewest sections, then the heaviest contact
+            load. The search walks that order depth-first with a running occupancy mask, pruning any
+            section that clashes with what is already placed. Optional courses add a skip branch, and a
+            credit floor prunes branches that can no longer reach it. Every complete assignment is
+            scored, and a bounded list keeps the best ones without sorting the whole space.
+          </p>
+          <h2>The score</h2>
+          <p>
+            A timetable is penalised for every minute of gap between classes, every day it puts you on
+            campus, every minute outside your earliest start and latest finish, and every long dead
+            block of 90 minutes or more. Starred sections and included optional courses earn points.
+            The weights change with the preset you pick; the breakdown is shown on every result so the
+            ranking is never a black box.
+          </p>
+          <h2>What it does not do</h2>
+          <p>
+            It does not know about room capacity, instructor preferences, waitlists, or rules your
+            department keeps to itself. It does not guess your sections: what you enter is what it
+            searches. If the answer looks impossible, it is usually a clash between two courses whose
+            sections never line up, and the search says so.
+          </p>
+          <h2>The project document</h2>
+          <p>
+            The written submission for this build - the problem, what was built, how the search works and
+            what comes next - is a short PDF:
+            <a class="inline-link" href="docs/coursegrid-round2.pdf">Coursegrid, Round 2 document</a>.
+          </p>
+          <h2>Your data</h2>
+          <p>
+            Courses and preferences are stored in this browser's local storage. A shared link carries
+            the timetable in the URL fragment, which never reaches a server. The calendar export is a
+            plain .ics file built in the page.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Coursegrid - a semester timetable builder. Built for CodeWarriors India 2026, Round 2.
+        <span class="dot">·</span> MIT licensed.
+        <span class="dot">·</span>
+        <a class="footer-link" href="docs/coursegrid-round2.pdf">Read the project document (PDF)</a>
+      </p>
+    </footer>
+
+    <!-- ---------------- dialogs ---------------- -->
+    <dialog id="course-dialog" class="dialog">
+      <form method="dialog" id="course-form">
+        <h2 id="course-dialog-title">Add a course</h2>
+        <div class="field-row">
+          <label class="field">
+            <span>Code</span>
+            <input type="text" id="course-code" placeholder="CS F211" required />
+          </label>
+          <label class="field">
+            <span>Credits</span>
+            <input type="number" id="course-credits" min="0" max="20" step="0.5" value="3" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>Title</span>
+          <input type="text" id="course-title" placeholder="Data Structures and Algorithms" required />
+        </label>
+        <label class="check">
+          <input type="checkbox" id="course-optional" />
+          <span>Optional - may be left out if it cannot fit</span>
+        </label>
+
+        <div class="sections-editor">
+          <div class="sections-editor-head">
+            <h3>Sections</h3>
+            <button type="button" class="btn btn-small" id="btn-add-section">Add section</button>
+          </div>
+          <div id="section-rows"></div>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn" id="btn-course-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-course-save">Save course</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="import-dialog" class="dialog">
+      <form method="dialog" id="import-form">
+        <h2>Paste a course list</h2>
+        <p class="fine">
+          One block per course: a header line of <code>code | title | credits</code>, then one line per
+          section, <code>A: Mon 08:00-08:55 L-201; Wed 10:00-10:55 L-201</code>. Add a
+          <code>?</code> after the credits to mark a course optional. Tabs and commas work too.
+        </p>
+        <textarea id="import-text" rows="12" spellcheck="false" placeholder="CS F211 | Data Structures | 3&#10;  A: Mon 08:00-08:55 L-201; Wed 10:00-10:55 L-201"></textarea>
+        <div class="import-mode">
+          <label class="check"><input type="radio" name="import-mode" value="replace" checked /> <span>Replace my courses</span></label>
+          <label class="check"><input type="radio" name="import-mode" value="append" /> <span>Add to my courses</span></label>
+        </div>
+        <div id="import-errors" class="import-errors" hidden></div>
+        <div class="dialog-actions">
+          <button type="button" class="btn" id="btn-import-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Load list</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="js/ui.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "coursegrid",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Semester timetable builder: every conflict-free schedule, ranked.",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Coursegrid - Round 2 submission</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 14mm 15mm 14mm 15mm;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        font-size: 9.6pt;
+        line-height: 1.45;
+        color: #16181d;
+      }
+      h1, h2, h3 {
+        font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 7.4pt;
+        color: #6b7079;
+        font-weight: 600;
+      }
+      header { border-bottom: 1.4pt solid #16181d; padding-bottom: 6pt; margin-bottom: 12pt; }
+      header h1 { font-size: 25pt; line-height: 1.05; margin-top: 4pt; }
+      header .sub { color: #4a4f58; font-size: 10pt; margin-top: 4pt; }
+      .meta { display: flex; gap: 18pt; margin-top: 8pt; font-size: 8.4pt; color: #4a4f58; }
+      .meta strong { color: #16181d; }
+      section { margin-bottom: 11pt; }
+      h2 { font-size: 12.5pt; margin-bottom: 4pt; }
+      p { margin: 0 0 5pt; }
+      .lead { font-size: 10.2pt; color: #2b2f36; }
+      .cols { display: flex; gap: 14pt; }
+      .cols > div { flex: 1; }
+      ul { margin: 2pt 0 5pt; padding-left: 13pt; }
+      li { margin-bottom: 2.2pt; }
+      figure { margin: 6pt 0 0; }
+      figure img { width: 100%; border: 0.6pt solid #d8d3c9; border-radius: 3pt; }
+      figcaption { font-size: 7.6pt; color: #6b7079; margin-top: 3pt; }
+      code {
+        font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 8.4pt;
+        background: #f2efe9;
+        padding: 0 2.5pt;
+        border-radius: 2pt;
+      }
+      pre {
+        font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 7.8pt;
+        line-height: 1.4;
+        background: #f2efe9;
+        border-radius: 3pt;
+        padding: 6pt 8pt;
+        margin: 4pt 0 6pt;
+        white-space: pre-wrap;
+      }
+      .stats { display: flex; gap: 16pt; border-top: 0.6pt solid #d8d3c9; border-bottom: 0.6pt solid #d8d3c9; padding: 6pt 0; margin: 6pt 0 8pt; }
+      .stat b { display: block; font-family: 'Iowan Old Style', Palatino, Georgia, serif; font-size: 15pt; line-height: 1.1; }
+      .stat span { font-size: 7.8pt; color: #6b7079; }
+      .links { font-size: 8.6pt; }
+      .links div { margin-bottom: 2pt; }
+      .pagebreak { page-break-before: always; }
+      footer { border-top: 0.6pt solid #d8d3c9; padding-top: 5pt; margin-top: 10pt; font-size: 7.8pt; color: #6b7079; }
+      .tag { display: inline-block; font-size: 7.6pt; border: 0.6pt solid #c9c2b4; border-radius: 8pt; padding: 1pt 6pt; margin-right: 4pt; color: #2b2f36; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="eyebrow">CodeWarriors India 2026 - Round 2 - Functional Product Development</div>
+      <h1>Coursegrid</h1>
+      <div class="sub">Every conflict-free timetable, ranked by the time it costs you.</div>
+      <div class="meta">
+        <span><strong>Team</strong> Aditya Kulkarni (solo)</span>
+        <span><strong>Track</strong> Full-Stack Product Engineering</span>
+        <span><strong>Date</strong> 21 December 2026</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>The problem</h2>
+      <p class="lead">
+        Registration week hands every student a list of courses and the sections offered for each, and
+        nothing else. Ten courses with three or four sections each is roughly a million possible weeks,
+        and almost all of them are broken by a clash. The few that survive are not equal: one leaves you
+        on campus five days with two-hour holes, another stacks everything into three days. Picking by
+        hand means you never see the week you would actually have wanted, because nobody can hold a
+        million combinations in their head while a form times out.
+      </p>
+      <p>
+        Coursegrid turns that list into a decision. You enter your courses and their sections once, and
+        the tool enumerates every clash-free combination, scores each one against what you care about,
+        and shows you the best weeks with the reasoning behind the ranking.
+      </p>
+    </section>
+
+    <section>
+      <h2>What was built</h2>
+      <p>
+        A working product, live and open source. It runs entirely in the browser: no account, no server,
+        no API key, no database. A student can open the link, load the sample semester, and have ranked
+        timetables in about fifteen milliseconds.
+      </p>
+      <div class="stats">
+        <div class="stat"><b>165,888</b><span>raw combinations in the sample term</span></div>
+        <div class="stat"><b>254</b><span>survive the clash filter</span></div>
+        <div class="stat"><b>~15 ms</b><span>to rank them in the browser</span></div>
+        <div class="stat"><b>20</b><span>automated tests, all passing</span></div>
+      </div>
+      <figure>
+        <img src="hero.png" alt="Coursegrid landing page with a preview of the best week" />
+        <figcaption>
+          The landing page. The preview on the right is a real result, computed in the page on load from
+          the sample semester, not a mock-up.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>The central workflow</h2>
+      <div class="cols">
+        <div>
+          <p><strong>1. Enter the term.</strong> One card per course, one chip per section, each with its
+          weekly meetings and rooms. Typing is optional: a plain-text list can be pasted in, in a format
+          the app also writes back out.</p>
+          <p><strong>2. Say what matters.</strong> Four presets change the ranking: balanced, fewest days
+          on campus, least dead time, human hours. On top of that: earliest start, latest finish, days to
+          keep free, a minimum credit floor, and per-course locks and preferences.</p>
+          <p><strong>3. Compare.</strong> The best 24 timetables come back as week fingerprints with the
+          numbers that separate them, so a five-day week with short gaps can be weighed against a
+          three-day week with long ones.</p>
+        </div>
+        <div>
+          <p><strong>4. Commit.</strong> Open a week for the full grid, the score broken into its parts,
+          a day-by-day summary, and single-section swaps that would improve it.</p>
+          <p><strong>5. Take it with you.</strong> Export the week as an <code>.ics</code> calendar file
+          with weekly recurrence, share it as a link that carries the whole timetable in the URL, or
+          print a clean one-page grid.</p>
+          <p><strong>6. Come back.</strong> Courses and preferences are kept in the browser, so next
+          semester starts from last semester's list.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="plan.png" alt="A chosen timetable with its score breakdown and day-by-day summary" />
+        <figcaption>
+          A chosen week: the grid, the score split into its parts, gaps per day, and swaps that improve it.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="pagebreak">
+      <h2>How the search works</h2>
+      <p>
+        Each section is packed into a bitmask over a week of five-minute slots: 7 days times 288 slots is
+        2016 bits, held in one <code>BigInt</code>. Two sections clash when the bitwise AND of their masks
+        is non-zero, so a conflict test is one instruction instead of a loop over meetings. On a term of
+        ten courses the search performs hundreds of thousands of those tests in a few milliseconds.
+      </p>
+      <p>
+        The search orders courses most-constrained first - fewest sections, then heaviest contact load -
+        and walks that order depth-first with a running occupancy mask, pruning any section that clashes
+        with what is already placed. Optional courses add a skip branch, and a credit floor prunes
+        branches that can no longer reach it. Every complete assignment is scored, and a bounded
+        insertion list keeps the best 24 without sorting the whole space.
+      </p>
+      <pre>score = 5000
+      + 150 * preferred sections used
+      + 320 * optional courses included
+      - w_gap     * minutes of gap between classes
+      - w_day     * days on campus
+      - w_early   * minutes before your earliest start
+      - w_late    * minutes after your latest finish
+      - w_long    * dead blocks of 90 minutes or more
+      - 1.5*w_day * days you asked to keep free that have classes</pre>
+      <p>
+        The weights come from the chosen preset, and the breakdown is printed on every result. The
+        ranking is a cost model a student can read, argue with, and change, not a hidden score.
+      </p>
+
+      <h2>Engineering notes</h2>
+      <ul>
+        <li><strong>No dependencies.</strong> Four ES modules, one stylesheet, one page. Nothing to
+          install, nothing to build, nothing to rot.</li>
+        <li><strong>Tested against a second implementation.</strong> The solver is checked against an
+          independent brute-force enumeration on 120 random instances, and every timetable it returns is
+          asserted clash-free.</li>
+        <li><strong>Honest limits.</strong> The search caps itself at 3,000,000 visited nodes or 400 ms
+          and says so in the results when it hits the cap. Courses with no usable sections, and courses
+          that cannot be placed, are reported by name instead of being dropped silently.</li>
+        <li><strong>Privacy by construction.</strong> Shared links carry the timetable in the URL
+          fragment, which never reaches a server. There is no analytics script and no third-party
+          request.</li>
+        <li><strong>Accessible by default.</strong> Real form controls, labelled inputs, visible focus
+          rings, keyboard-reachable actions, a skip link, and a print stylesheet that produces a
+          one-page grid.</li>
+      </ul>
+
+      <h2>What Round 3 will improve</h2>
+      <p>Three improvements, in the order they would be built:</p>
+      <ul>
+        <li><strong>Room and instructor constraints.</strong> Today a section is a set of time slots. The
+          next version adds capacity and instructor conflicts, so the search answers the question a
+          department actually asks, not only the one a student asks.</li>
+        <li><strong>Multi-term planning.</strong> Prerequisites turn registration into a sequence
+          problem. The search extends to a two-term horizon: which sections now keep the courses you need
+          next term open.</li>
+        <li><strong>An import that meets students where they are.</strong> A parser for the PDF and
+          spreadsheet timetables colleges actually publish, so a term can be loaded without typing
+          sections by hand.</li>
+      </ul>
+
+      <h2>Links</h2>
+      <div class="links">
+        <div><strong>Live product</strong> - https://coursegrid-nine.vercel.app</div>
+        <div><strong>Source code</strong> - https://github.com/Aditya2375/coursegrid (MIT licence)</div>
+      </div>
+      <p style="margin-top: 6pt">
+        <span class="tag">Vanilla JavaScript, ES modules</span>
+        <span class="tag">Bitmask conflict engine</span>
+        <span class="tag">Depth-first search with pruning</span>
+        <span class="tag">iCalendar export</span>
+        <span class="tag">Static hosting, no backend</span>
+      </p>
+    </section>
+
+    <footer>
+      Coursegrid - CodeWarriors India 2026, Round 2. Built and submitted by Aditya Kulkarni. MIT licensed.
+    </footer>
+  </body>
+</html>
