@@ -4,7 +4,7 @@ A semester timetable builder. You enter your courses and the sections offered fo
 Coursegrid searches every conflict-free combination, scores each one, and shows you the week that
 fits your life instead of just the week that fits the timetable.
 
-Live: https://coursegrid.netlify.app
+Live: https://coursegrid-nine.vercel.app
 
 ## The problem
 
